@@ -25,6 +25,7 @@ class CompetitorAnalysis(BaseModel):
     strengths: List[str] = Field(default_factory=list, description="Сильные стороны")
     weaknesses: List[str] = Field(default_factory=list, description="Слабые стороны")
     unique_offers: List[str] = Field(default_factory=list, description="Уникальные предложения")
+    business_categories: str = Field("", description="Категории бизнеса")
     recommendations: List[str] = Field(default_factory=list, description="Рекомендации")
     summary: str = Field("", description="Общее резюме")
 
@@ -35,6 +36,7 @@ class ImageAnalysis(BaseModel):
     marketing_insights: List[str] = Field(default_factory=list, description="Маркетинговые инсайты")
     visual_style_score: int = Field(0, ge=0, le=10, description="Оценка визуального стиля (0-10)")
     visual_style_analysis: str = Field("", description="Анализ визуального стиля")
+    business_categories: str = Field("", description="Категории бизнеса")
     recommendations: List[str] = Field(default_factory=list, description="Рекомендации")
 
 

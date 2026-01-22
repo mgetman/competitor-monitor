@@ -510,6 +510,23 @@ class MainWindow(QMainWindow):
                 block = ResultBlock("⭐ Уникальные предложения", analysis["unique_offers"])
                 self.results_layout.addWidget(block)
             
+            # Категории бизнеса
+            if analysis.get("business_categories"):
+                categories_frame = QFrame()
+                categories_frame.setObjectName("resultBlock")
+                categories_layout = QVBoxLayout(categories_frame)
+                
+                categories_title = QLabel("📂 Категории бизнеса")
+                categories_title.setObjectName("sectionTitle")
+                
+                categories_text = QLabel(analysis["business_categories"])
+                categories_text.setWordWrap(True)
+                categories_text.setStyleSheet("color: #94a3b8; font-size: 14px; line-height: 1.6;")
+                
+                categories_layout.addWidget(categories_title)
+                categories_layout.addWidget(categories_text)
+                self.results_layout.addWidget(categories_frame)
+            
             # Рекомендации
             if analysis.get("recommendations"):
                 block = ResultBlock("💡 Рекомендации", analysis["recommendations"])
@@ -573,6 +590,23 @@ class MainWindow(QMainWindow):
                 score_layout.addWidget(score_title)
                 score_layout.addWidget(score_value)
                 self.results_layout.addWidget(score_frame)
+            
+            # Категории бизнеса
+            if analysis.get("business_categories"):
+                categories_frame = QFrame()
+                categories_frame.setObjectName("resultBlock")
+                categories_layout = QVBoxLayout(categories_frame)
+                
+                categories_title = QLabel("📂 Категории бизнеса")
+                categories_title.setObjectName("sectionTitle")
+                
+                categories_text = QLabel(analysis["business_categories"])
+                categories_text.setWordWrap(True)
+                categories_text.setStyleSheet("color: #94a3b8; font-size: 14px; line-height: 1.6;")
+                
+                categories_layout.addWidget(categories_title)
+                categories_layout.addWidget(categories_text)
+                self.results_layout.addWidget(categories_frame)
             
             # Маркетинговые инсайты
             if analysis.get("marketing_insights"):

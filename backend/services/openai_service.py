@@ -80,6 +80,7 @@ class OpenAIService:
     "strengths": ["сильная сторона 1", "сильная сторона 2", ...],
     "weaknesses": ["слабая сторона 1", "слабая сторона 2", ...],
     "unique_offers": ["уникальное предложение 1", "уникальное предложение 2", ...],
+    "business_categories": "категория 1, категория 2, ...",
     "recommendations": ["рекомендация 1", "рекомендация 2", ...],
     "summary": "Краткое резюме анализа"
 }
@@ -116,11 +117,13 @@ class OpenAIService:
                 strengths=data.get("strengths", []),
                 weaknesses=data.get("weaknesses", []),
                 unique_offers=data.get("unique_offers", []),
+                business_categories=data.get("business_categories", ""),
                 recommendations=data.get("recommendations", []),
                 summary=data.get("summary", "")
             )
             
             logger.info(f"  Результат: {len(result.strengths)} сильных, {len(result.weaknesses)} слабых сторон")
+            logger.info(f" Категории бизнеса: {result.business_categories}")
             logger.info("=" * 50)
             
             return result
@@ -147,6 +150,7 @@ class OpenAIService:
     "marketing_insights": ["инсайт 1", "инсайт 2", ...],
     "visual_style_score": 7,
     "visual_style_analysis": "Анализ визуального стиля конкурента",
+    "business_categories": "категория 1, категория 2, ...",
     "recommendations": ["рекомендация 1", "рекомендация 2", ...]
 }
 
@@ -197,10 +201,12 @@ class OpenAIService:
                 marketing_insights=data.get("marketing_insights", []),
                 visual_style_score=data.get("visual_style_score", 5),
                 visual_style_analysis=data.get("visual_style_analysis", ""),
+                business_categories=data.get("business_categories", ""),
                 recommendations=data.get("recommendations", [])
             )
             
             logger.info(f"  Результат: оценка стиля {result.visual_style_score}/10")
+            logger.info(f"  Категории бизнеса: {result.business_categories}")
             logger.info(f"  Инсайтов: {len(result.marketing_insights)}, рекомендаций: {len(result.recommendations)}")
             logger.info("=" * 50)
             
@@ -278,6 +284,7 @@ class OpenAIService:
     "strengths": ["сильная сторона 1", "сильная сторона 2", ...],
     "weaknesses": ["слабая сторона 1", "слабая сторона 2", ...],
     "unique_offers": ["уникальное предложение/фича 1", "уникальное предложение/фича 2", ...],
+    "business_categories": "категория 1, категория 2, ...",
     "recommendations": ["рекомендация 1", "рекомендация 2", ...],
     "summary": "Комплексное резюме анализа сайта конкурента"
 }
@@ -336,6 +343,7 @@ class OpenAIService:
                 strengths=data.get("strengths", []),
                 weaknesses=data.get("weaknesses", []),
                 unique_offers=data.get("unique_offers", []),
+                business_categories=data.get("business_categories", ""),
                 recommendations=data.get("recommendations", []),
                 summary=data.get("summary", "")
             )
@@ -344,6 +352,7 @@ class OpenAIService:
             logger.info(f"    - Сильных сторон: {len(result.strengths)}")
             logger.info(f"    - Слабых сторон: {len(result.weaknesses)}")
             logger.info(f"    - УТП: {len(result.unique_offers)}")
+            logger.info(f"    - Категории бизнеса: {result.business_categories}")
             logger.info(f"    - Рекомендаций: {len(result.recommendations)}")
             logger.info(f"  Резюме: {result.summary[:100]}...")
             logger.info("=" * 50)
